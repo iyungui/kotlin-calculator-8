@@ -23,10 +23,16 @@ private fun calculate(input: String): Int {
         val customDelimiter = input.substring(2, delimiterEndIndex)
         val numbersString = input.substring(delimiterEndIndex + skipLength)
 
-        val numbers = numbersString.split(customDelimiter)
-        return numbers.sumOf { it.toInt() }
+        val numbers = numbersString.split(customDelimiter).map { it.toInt() }
+        numbers.forEach { number ->
+            require(number >= 0) { "음수는 입력할 수 없습니다." }
+        }
+        return numbers.sum()
     }
     // basic delimiter
-    val numbers = input.split(",", ":")
-    return numbers.sumOf { it.toInt() }
+    val numbers = input.split(",", ":").map { it.toInt() }
+    numbers.forEach { number ->
+        require(number >= 0) { "음수는 입력할 수 없습니다." }
+    }
+    return numbers.sum()
 }
